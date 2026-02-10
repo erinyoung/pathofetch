@@ -3,11 +3,16 @@ name: Publish Python Package
 on:
   release:
     types: [created]
-    workflow_dispatch:
+  workflow_dispatch:
 
 jobs:
   publish:
     runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+      contents: read
+
     steps:
       - uses: actions/checkout@v4
 
@@ -24,7 +29,5 @@ jobs:
         run: python -m build
 
       - name: Publish to PyPI
-        uses: pypa/gh-action-pypi-publish@v1.6.0
-        with:
-          user: __token__
-          password: ${{ github.token }}
+        uses: pypa/gh-action-pypi-publish@v1.8.14
+
