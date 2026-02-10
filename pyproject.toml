@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=65.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pathofetch"
+version = "0.1.0"
+description = "Download SNP matrices from NCBI Pathogen Detection"
+readme = "README.md"
+authors = [
+    { name = "Erin Young", email = "eriny@utah.gov" }
+]
+# Only actual dependency used: tqdm for progress bars
+dependencies = [
+    "tqdm"
+]
+
+[project.scripts]
+# Install the CLI command 'pathofetch'
+pathofetch = "pathofetch.cli:main"
