@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pathofetch"
-version = "0.1.1"
+version = "0.3.1"
 description = "Download SNP matrices from NCBI Pathogen Detection"
 readme = "README.md"
 authors = [
