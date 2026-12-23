@@ -13,8 +13,12 @@ def build_parser():
     )
     parser.add_argument("--organism", "-o", help="Organism Group (e.g. Klebsiella)")
     parser.add_argument("--cluster", "-c", help="Cluster ID (e.g. PDS000254123.2)")
-    parser.add_argument("--pdg", help="Optional PDG release ID (e.g. PDG000000012.2605)")
-    parser.add_argument("--newick-file", "-n", help="Path to save extracted Newick tree")
+    parser.add_argument(
+        "--pdg", help="Optional PDG release ID (e.g. PDG000000012.2605)"
+    )
+    parser.add_argument(
+        "--newick-file", "-n", help="Path to save extracted Newick tree"
+    )
     parser.add_argument("--out-file", "-f", help="Path to save output CSV")
     parser.add_argument("--tar-file", "-t", help="Path to save tar.gz")
     parser.add_argument(

@@ -7,7 +7,6 @@ from importlib.metadata import PackageNotFoundError, version
 from pathofetch.archive import process_tarball
 from pathofetch.ftp import (
     download_cluster_tarball,
-    get_ftp_connection,
     get_snp_trees_dir,
     normalize_organism_name,
     validate_organism,
@@ -47,22 +46,16 @@ def fetch_snp_matrix(
     """Download a SNP cluster archive, build the SNP distance matrix, and extract Newick."""
     start_time = time.time()
 
-    ftp = get_ftp_connection()
-    if not ftp:
-        return False
-
     ftp_org = normalize_organism_name(organism)
     logger.info(f"--- Processing: {ftp_org} | {cluster_id} ---")
 
-    if not validate_organism(ftp, organism):
-        ftp.quit()
+    if not validate_organism(None, organism):
         return False
 
     found, filename, file_date, file_size = validate_snp_cluster(
-        ftp, organism, cluster_id, pdg_id=pdg_id
+        None, organism, cluster_id, pdg_id=pdg_id
     )
     if not found:
-        ftp.quit()
         return False
 
     resolved_cluster = filename.replace(".tar.gz", "")
@@ -78,15 +71,13 @@ def fetch_snp_matrix(
             os.makedirs(parent, exist_ok=True)
 
     downloaded = download_cluster_tarball(
-        ftp=ftp,
+        ftp=None,
         organism=ftp_org,
         filename=filename,
         file_size=file_size,
         local_tar_path=local_tar,
         pdg_id=pdg_id,
     )
-    ftp.quit()
-
     if not downloaded:
         return False
 

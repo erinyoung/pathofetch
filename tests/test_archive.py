@@ -32,7 +32,9 @@ def test_process_tarball_extracts_newick_and_builds_matrix(tmp_path):
 
     _make_cluster_tarball(tar_path, include_dnapars=True, include_newick=True)
 
-    stats = process_tarball(str(tar_path), str(csv_path), newick_output_path=str(nwk_path))
+    stats = process_tarball(
+        str(tar_path), str(csv_path), newick_output_path=str(nwk_path)
+    )
 
     assert stats is not None
     assert stats["num_sample"] == 3
