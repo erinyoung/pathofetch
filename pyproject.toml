@@ -4,9 +4,10 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "pathofetch"
-version = "0.7.1"
+version = "0.7.2"
 description = "Download SNP matrices from NCBI Pathogen Detection"
 readme = "README.md"
+license = "GPL-3.0-or-later"
 authors = [
     { name = "Erin Young", email = "eriny@utah.gov" }
 ]
@@ -14,6 +15,11 @@ authors = [
 dependencies = [
     "tqdm"
 ]
+
+[project.urls]
+Homepage = "https://github.com/erinyoung/pathofetch"
+Repository = "https://github.com/erinyoung/pathofetch"
+Issues = "https://github.com/erinyoung/pathofetch/issues"
 
 [project.scripts]
 # Install the CLI command 'pathofetch'
